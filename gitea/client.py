@@ -16,16 +16,8 @@ from .models import (
     CommentModel,
     PullRequestFileModel,
 )
-from core.interfaces import (
-    IssuesClient,
-    PullRequestsClient,
-    FilesClient,
-    RefsClient,
-    ReposClient,
-)
 
-
-class GiteaClient(IssuesClient, PullRequestsClient, FilesClient, RefsClient, ReposClient):
+class GiteaClient:
     """HTTP client for Gitea API v1."""
 
     def __init__(self) -> None:
