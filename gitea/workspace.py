@@ -57,7 +57,7 @@ class WorkspaceManager:
             user = client.get_authenticated_user()
             if user:
                 name = user.full_name or user.login or "meeks-ai"
-                email = user.email or "micke_ingvarsson+ai@hotmail.com"
+                email = user.email or f"{user.login or 'agent'}@noreply.gitea"
                 subprocess.run(
                     ["git", "-C", str(repo_path), "config", "user.name", name],
                     check=True, capture_output=True
