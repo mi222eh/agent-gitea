@@ -56,7 +56,7 @@ def test_gitea_client_list_assigned_issues() -> None:
     user_mock.login = "testuser"
 
     with patch.object(client, "get_authenticated_user", return_value=user_mock), \
-            patch("httpx.get") as mock_get:
+            patch("httpx.Client.get") as mock_get:
         mock_response: MagicMock = MagicMock()
         mock_response.status_code = 200
         mock_response.json.return_value = []
@@ -75,7 +75,7 @@ def test_gitea_client_list_assigned_pull_requests() -> None:
     user_mock.login = "testuser"
 
     with patch.object(client, "get_authenticated_user", return_value=user_mock), \
-            patch("httpx.get") as mock_get:
+            patch("httpx.Client.get") as mock_get:
         mock_response: MagicMock = MagicMock()
         mock_response.status_code = 200
         mock_response.json.return_value = [
