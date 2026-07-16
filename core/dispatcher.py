@@ -11,7 +11,6 @@ from core.queue import WorkItem
 from core.coding_agent import CodingAgent
 from core.planning_agent import PlanningAgent
 from core.coordinator_agent import CoordinatorAgent, CoordinatorNoToolCalledError
-from core.factory import AgentFactory
 
 from gitea.tools.coding_tools import CodingTools
 from gitea.tools.research_tools import ResearchTools
