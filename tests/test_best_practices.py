@@ -137,9 +137,7 @@ async def test_dispatch_planning_and_coding_phases(mock_planning_class: MagicMoc
         priority=0
     )
 
-    # We mock os.path.isdir to return True so os.chdir won't fail or crash in test
-    with patch("os.path.isdir", return_value=True), patch("os.chdir"):
-        results = await dispatcher.dispatch("meeks/repo1", [work_item])
+    results = await dispatcher.dispatch("meeks/repo1", [work_item])
 
     assert len(results) == 1
     assert results[0] == "PR #1 Created"
