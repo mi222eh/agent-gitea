@@ -165,8 +165,6 @@ class TaskProcessor(ABC):
             self.pr_tools.close_pull_request,
             self.issue_tools.get_issue_comments,
             self.pr_tools.get_pull_request_comments,
-            self.issue_tools.add_comment,
-            self.issue_tools.add_label,
             self.file_tools.update_file,
             self.pr_tools.get_pull_request_diff,
             self.pr_tools.get_pull_request_patch,
