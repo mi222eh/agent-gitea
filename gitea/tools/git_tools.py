@@ -1,4 +1,3 @@
-from typing import Any
 from gitea.client import GiteaClient
 
 

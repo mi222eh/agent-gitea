@@ -1,7 +1,6 @@
 """Repositories client for Gitea API operations."""
 
 import logging
-from typing import Any
 
 import httpx
 
@@ -36,7 +35,7 @@ class ReposClient:
             url = f"{self.base_url}/api/v1/user/repos"
             response = self.client.get(url)
             response.raise_for_status()
-            repos: list[dict[str, Any]] = response.json()
+            repos: list[dict[str, object]] = response.json()
             # Filter to ONLY configured organization repos, include mirrors
             seen: set[str] = set()
             result: list[RepositoryModel] = []
