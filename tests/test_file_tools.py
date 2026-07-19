@@ -37,7 +37,8 @@ def test_get_file_content_failure() -> None:
 
     file_tools: FileTools = FileTools(mock_client)
     res: str = file_tools.get_file_content("owner", "repo", "path/to/file")
-    assert "Error getting file content: API Error" in res
+    assert "Could not retrieve file" in res
+    assert "path/to/file" in res
 
 
 def test_get_file_content_with_ref_string_success() -> None:
@@ -73,7 +74,8 @@ def test_get_file_content_with_ref_failure() -> None:
     res: str = file_tools.get_file_content_with_ref(
         "owner", "repo", "path/to/file", "main"
     )
-    assert "Error getting file content: API Error" in res
+    assert "Could not retrieve file" in res
+    assert "path/to/file" in res
 
 
 def test_commit_file_success() -> None:
@@ -98,7 +100,8 @@ def test_commit_file_failure() -> None:
     res: str = file_tools.commit_file(
         "owner", "repo", "path/to/file", "msg", "content", "branch"
     )
-    assert "Error committing file: API Error" in res
+    assert "Could not commit file" in res
+    assert "path/to/file" in res
 
 
 def test_update_file_success() -> None:
@@ -123,11 +126,13 @@ def test_update_file_failure() -> None:
     res: str = file_tools.update_file(
         "owner", "repo", "path/to/file", "msg", "content", "branch"
     )
-    assert "Error updating file: API Error" in res
+    assert "Could not update file" in res
+    assert "path/to/file" in res
 
 
 def test_get_file_content_uses_local_file_when_available(tmp_path: str) -> None:
     import os
+
     mock_client = _create_mock_client()
 
     repo_dir = tmp_path / "owner" / "repo"
