@@ -11,7 +11,7 @@ from gitea.tools.issue_tools import IssueTools
 from gitea.tools.pr_tools import PRTools
 from gitea.tools.file_tools import FileTools
 from gitea.tools.git_tools import GitTools
-from gitea.config import AGENT_MODEL_ID, AGENT_MAX_RETRIES
+from gitea.config import AGENT_MODEL_ID, AGENT_MAX_RETRIES, GITEA_REPOS_ROOT
 from core.orchestrator import AgentOrchestrator
 
 import json
@@ -73,7 +73,7 @@ async def main() -> None:
 
     issue_tools: IssueTools = IssueTools(client)
     pr_tools: PRTools = PRTools(client)
-    file_tools: FileTools = FileTools(client)
+    file_tools: FileTools = FileTools(client, GITEA_REPOS_ROOT)
     git_tools: GitTools = GitTools(client)
     model_name: str = AGENT_MODEL_ID
 
