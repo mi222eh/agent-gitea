@@ -109,5 +109,5 @@ class GiteaConfig(BaseModel):
     base_url: str
     token: str
     repos_root: str
-    model_id: str = "qwen/qwen3.6-35b-a3b"
+    model_id: str = "qwen3.6-35b-a3b-mtp@iq4_nl"
     max_retries: int = 2

@@ -11,7 +11,7 @@ class AgentSettings(BaseSettings):
     gitea_url: str = ""
     gitea_token: str = ""
     gitea_repos_root: str = ""
-    agent_model_id: str = "qwen/qwen3.6-35b-a3b"
+    agent_model_id: str = "qwen3.6-35b-a3b-mtp@iq4_nl"
     agent_max_retries: int = 2
     agent_usernames: list[str] = ["agent-bot"]
     gitea_org_filter: str = "meeks"
