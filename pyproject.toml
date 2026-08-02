@@ -16,6 +16,7 @@ dependencies = [
     "trafilatura>=1.12",
     "readability-lxml>=0.8",
     "markdownify>=0.13",
+    "pydantic-ai>=2.8.0",
 ]
 
 [project.scripts]
