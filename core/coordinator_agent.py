@@ -1,8 +1,11 @@
 import logging
 from typing import Any, Callable
+from pydantic_ai import Agent, RunContext
+from pydantic_ai.exceptions import ModelRetry
 from core.agent import BaseAgent
 from core.prompts import COORDINATOR_SYSTEM_PROMPT
 from core.coordinator_tools import CoordinatorTools
+from core.schemas import CoordinatorDecision
 
 logger: logging.Logger = logging.getLogger("agent-coordinator")
 
@@ -13,12 +16,11 @@ class CoordinatorNoToolCalledError(Exception):
 
 
 class CoordinatorAgent(BaseAgent):
-    """AI agent that coordinates Gitea issues and decides the next action."""
+    """AI agent that coordinates Gitea issues and decides the next action using Pydantic AI."""
 
     def __init__(self, model_name: str) -> None:
         super().__init__(model_name)
         self.system_prompt: str = COORDINATOR_SYSTEM_PROMPT
-
 
     async def decide_action(
         self,

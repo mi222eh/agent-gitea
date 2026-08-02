@@ -275,7 +275,13 @@ def _make_comment(login: str, body: str) -> CommentModel:
 def _make_dispatcher_for_reply_tests() -> AgentDispatcher:
     mock_client = MagicMock()
     mock_client.repos.get_authenticated_user.return_value = UserModel(login="unknown-ai")
-    return AgentDispatcher(client=mock_client, tools=MagicMock())
+    return AgentDispatcher(
+        client=mock_client,
+        issue_tools=MagicMock(),
+        pr_tools=MagicMock(),
+        file_tools=MagicMock(),
+        git_tools=MagicMock(),
+    )
 
 
 def test_is_awaiting_reply_no_comments() -> None:
